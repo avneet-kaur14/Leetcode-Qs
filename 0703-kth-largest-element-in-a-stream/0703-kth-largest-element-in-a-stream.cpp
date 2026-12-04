@@ -1,44 +1,20 @@
 class KthLargest {
 public:
-    vector<int> heap;
-    int a;
-    void heapify(int idx,vector<int>& nums,int n){
-        int li=2*idx+1;
-        int ri=2*idx+2;
-        int minI=idx;
-        if(li<n && nums[li]<nums[minI]) minI=li;
-        if(ri<n && nums[ri]<nums[minI]) minI=ri;
-        if(minI!=idx){
-            swap(nums[idx],nums[minI]);
-            heapify(minI,nums,n);
-        } 
-    }
+    priority_queue<int, vector<int>, greater<int>> pq;
+    int k;
     KthLargest(int k, vector<int>& nums) {
-        a=k;
+        this->k=k;
         for(int x:nums){
             add(x);
         }
     }
     
     int add(int val) {
-        if(a>heap.size()){
-            heap.push_back(val);
-
-            int idx=heap.size()-1;
-            while(idx>0){
-                int par=(idx-1)/2;
-                if(heap[par]>heap[idx]){
-                    swap(heap[par],heap[idx]);
-                    idx=par;
-                }else{
-                    break;
-                }
-            }
-        }else if(val>heap[0]){
-            heap[0]=val;
-            heapify(0,heap,heap.size());
+        pq.push(val);
+        if(pq.size()>k){
+            pq.pop();
         }
-        return heap[0];
+        return pq.top();
     }
 };
 
